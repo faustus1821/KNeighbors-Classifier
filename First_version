@@ -1,0 +1,23 @@
+from sklearn.datasets import fetch_20newsgroups_vectorized
+
+newsgroups = fetch_20newsgroups_vectorized(
+    data_home=None,
+    download_if_missing=True
+)
+
+X, y = newsgroups.data, newsgroups.target
+
+print(X.shape)
+print(y.shape)
+
+from sklearn.neighbors import KNeighborsClassifier
+knn = KNeighborsClassifier(n_neighbors=1)
+knn.fit(X,y)
+y_pred = knn.predict(X)
+knn.score(X,y)
+
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X,y)
+knn.fit(X_train, y_train)
+knn.score(X_test, y_test)
+print(knn.score(X_test, y_test))
