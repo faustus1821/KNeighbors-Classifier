@@ -8,7 +8,9 @@ newsgroups = fetch_20newsgroups_vectorized(
 X, y = newsgroups.data, newsgroups.target
 
 print(X.shape)
+#(11314, 130107)
 print(y.shape)
+#(11314, 130107)
 
 from sklearn.neighbors import KNeighborsClassifier
 knn = KNeighborsClassifier(n_neighbors=1)
@@ -21,3 +23,24 @@ X_train, X_test, y_train, y_test = train_test_split(X,y)
 knn.fit(X_train, y_train)
 knn.score(X_test, y_test)
 print(knn.score(X_test, y_test))
+### 0.6677271120537293
+#We try to iterate over model parameter (neighbor number to find most accurate model)
+
+from sklearn.model_selection import GridSearchCV
+from sklearn.neighbors import KNeighborsClassifier
+
+param_grid = {"n_neighbors": list(range(1, 15))}
+
+grid = GridSearchCV(
+    KNeighborsClassifier(),
+    param_grid,
+    cv=5,
+    scoring="accuracy"
+)
+
+grid.fit(X, y)
+
+best_k = grid.best_params_["n_neighbors"]
+best_score = grid.best_score_
+print(best_k, best_score)
+# it turned out that n = 1 is most accurate parameter
